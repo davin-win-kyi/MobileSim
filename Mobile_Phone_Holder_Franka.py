@@ -1,4 +1,4 @@
-from phone_holder_setup import close_gripper, start_env
+from phone_holder_setup import start_env
 
 """
 Description: The following program will be running the
@@ -16,7 +16,9 @@ def _main():
     env.step()
 
     # Initialize Franka Robot Gripper
-    close_gripper(env, 6397870)
+    gripper = env.GetAttr(6397870)
+    gripper.GripperClose()
+    env.step(50)
 
     """
     Following Below are 5 actions that the Phone Holder will do:
@@ -53,6 +55,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Unlock")
 
     # Reading Above position
     robot.IKTargetDoMove(
@@ -70,6 +73,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Reading above")
 
     # Reading Below position
     robot.IKTargetDoMove(
@@ -87,6 +91,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Reading below")
 
     # Reading from the left
     robot.IKTargetDoMove(
@@ -104,6 +109,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Reading from the left")
 
     # Reading from the right
     robot.IKTargetDoMove(
@@ -121,6 +127,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Reading from the right")
 
     env.Pend()
     env.close()

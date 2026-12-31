@@ -1,4 +1,4 @@
-from phone_holder_setup import close_gripper, start_env
+from phone_holder_setup import start_env
 
 
 """
@@ -17,7 +17,9 @@ def _main():
     env.step()
 
     # Initialize Kinova Robot Gripper
-    close_gripper(env, 2215840)
+    gripper = env.GetAttr(2215840)
+    gripper.GripperClose()
+    env.step(50)
 
     """
     Following Below are 5 actions that the Phone Holder will do:
@@ -54,6 +56,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Unlock")
 
     # Reading Above position
     robot.IKTargetDoMove(
@@ -71,6 +74,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Reading above")
 
     # Reading Below position
     robot.IKTargetDoMove(
@@ -88,6 +92,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Reading below")
 
     # Reading from the left
     robot.IKTargetDoRotate(
@@ -105,6 +110,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Reading from the left")
 
     # Reading from the right
     robot.IKTargetDoRotate(
@@ -122,6 +128,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Reading from the right")
 
     env.Pend()
     env.close()

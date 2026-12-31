@@ -1,4 +1,4 @@
-from phone_holder_setup import close_gripper, start_env
+from phone_holder_setup import start_env
 
 """
 Description: The following program will be running the
@@ -16,7 +16,9 @@ def _main():
     env.step()
 
     # Initialize UR5 Robot Gripper
-    close_gripper(env, 1842970)
+    gripper = env.GetAttr(1842970)
+    gripper.GripperClose()
+    env.step(50)
 
     """
     Following Below are 5 actions that the Phone Holder will do:
@@ -48,6 +50,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Unlock")
 
     # Reading Above position
     default_position = env.GetAttr(1).data["position"]
@@ -61,6 +64,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Reading above")
 
     # Reading Below position
     default_position = env.GetAttr(1).data["position"]
@@ -74,6 +78,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Reading below")
 
     # Reading from the left
     default_position = env.GetAttr(1).data["position"]
@@ -87,6 +92,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Reading from the left")
 
     # Reading from the right
     default_position = env.GetAttr(1).data["position"]
@@ -100,6 +106,7 @@ def _main():
         speed_based=False,
     )
     robot.WaitDo()
+    env.report("Reading from the right")
 
     env.Pend()
     env.close()
