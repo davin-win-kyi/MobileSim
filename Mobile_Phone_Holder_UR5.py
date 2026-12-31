@@ -1,4 +1,4 @@
-from pyrcareworld.envs.base_env import RCareWorld
+from phone_holder_setup import close_gripper, start_env
 
 """
 Description: The following program will be running the
@@ -9,16 +9,14 @@ robot and will be executing 5 seperate positions.
 
 def _main():
     # Initialize UR5 Mobile Phone Holder Enviornment
-    env = RCareWorld(assets=[], executable_file="@editor")
+    env = start_env("ur5")
 
     # Initialize UR5 Robot
     robot = env.GetAttr(184297)
     env.step()
 
     # Initialize UR5 Robot Gripper
-    gripper = env.GetAttr(1842970)
-    gripper.GripperClose()
-    env.step(50)
+    close_gripper(env, 1842970)
 
     """
     Following Below are 5 actions that the Phone Holder will do:

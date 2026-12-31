@@ -1,4 +1,4 @@
-from pyrcareworld.envs.base_env import RCareWorld
+from phone_holder_setup import close_gripper, start_env
 
 
 """
@@ -10,16 +10,14 @@ will be executing 5 seperate positions.
 
 def _main():
     # Initialize Kinova Mobile Phone Holder Enviornment
-    env = RCareWorld(assets=[], executable_file="@editor")
+    env = start_env("kinova")
 
     # Initialize Kinova Robot
     robot = env.GetAttr(221584)
     env.step()
 
     # Initialize Kinova Robot Gripper
-    gripper = env.GetAttr(2215840)
-    gripper.GripperClose()
-    env.step(50)
+    close_gripper(env, 2215840)
 
     """
     Following Below are 5 actions that the Phone Holder will do:

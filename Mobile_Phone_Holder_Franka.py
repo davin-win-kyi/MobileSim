@@ -1,4 +1,4 @@
-from pyrcareworld.envs.base_env import RCareWorld
+from phone_holder_setup import close_gripper, start_env
 
 """
 Description: The following program will be running the
@@ -9,16 +9,14 @@ Franka_Panda robot and will be executing 5 seperate positions.
 
 def _main():
     # Initialize Franka_Panda Mobile Phone Holder Enviornment
-    env = RCareWorld(assets=[], executable_file="@editor")
+    env = start_env("franka")
 
     # Initialize Franka_Panda Robot
     robot = env.GetAttr(639787)
     env.step()
 
     # Initialize Franka Robot Gripper
-    gripper = env.GetAttr(6397870)
-    gripper.GripperClose()
-    env.step(50)
+    close_gripper(env, 6397870)
 
     """
     Following Below are 5 actions that the Phone Holder will do:
