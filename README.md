@@ -188,6 +188,7 @@ All three arms reach all five positions. The table shows the distance between th
 
 - **The UR5 and the Kinova are still moving** when their time is up, because they slow down as they get close. They get closest at above, where they have the most time.
 - **The Franka stops exactly on its targets.** Its 0.4 cm is the distance between the point that is steered and the point that is measured.
+- **The Kinova bends its wrist (joint 6) to about 123 degrees** at above, right, and left, but a real Gen3 [stops at about 120](https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro). With the real limit switched on, the simulated arm still got within 4 cm of all five targets.
 - As above, all numbers and videos come from the simulator, and the arm's mount is not shown.
 
 ### Run the Isaac Lab version
