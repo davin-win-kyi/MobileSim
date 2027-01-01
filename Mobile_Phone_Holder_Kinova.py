@@ -37,6 +37,8 @@ def _main():
     # Starting pose, set at once (duration 0). With the gripper folded back this
     # far, the elbow can only bend away from the person. From straight up, it
     # could fold toward them instead.
+    # Simulator only: the wrist (joint 6) bends to 127 degrees here, but a real
+    # Gen3 stops at about 120.
     robot.IKTargetDoRotate(rotation=[-120, 0, 0], duration=0)
     robot.IKTargetDoMove(
         position=[

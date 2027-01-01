@@ -128,7 +128,7 @@ You can ignore the red `DllNotFoundException` in the window. It comes from an RC
 - **Positions:** change the offsets added to `default_position`. They are in metres.
 - **Phone angle:** change `rotation` in the `IKTargetDoRotate` calls. It is in degrees. The UR5 script does not set an angle.
 - **Speed:** change `duration`, the length of each move in seconds.
-- **Kinova start:** the script first moves the arm to (-0.185, -0.003, -0.205), where it can reach all five positions, and bends its elbow away from the person. Keep these steps if you only want to change the positions.
+- **Kinova start:** the script first moves the arm to (-0.185, -0.003, -0.205), where it can reach all five positions, and bends its elbow away from the person. Keep these steps if you only want to change the positions. The starting pose is for the simulator only: it bends the wrist (joint 6) to about 127 degrees, and a real Gen3 [stops at about 120](https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro).
 
 ## Using your own Unity scene
 
