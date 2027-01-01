@@ -23,7 +23,7 @@ Each script moves the phone through the same five positions in order:
 4. **Reading from the left**
 5. **Reading from the right**
 
-In the UR5 and Kinova scripts, left and right are as seen when facing the person. In the Franka script they are the person's own left and right.
+Left and right are as seen when facing the person. The phone stays about 50 cm from the person's eyes, with the screen facing them. From unlock, it moves about 20 cm up, down, and to each side.
 
 The tables below show where the phone stops, how long it takes to get there, and how far the arm stops from the position the script asks for. [How to read the numbers](#how-to-read-the-numbers) explains each column.
 
@@ -33,11 +33,11 @@ The tables below show where the phone stops, how long it takes to get there, and
 
 | Position | Phone position x, y, z (m) | Time (s) | Distance from target (cm) |
 | --- | --- | --- | --- |
-| Unlock | 0.04, 0.64, -0.56 | 2.1 | 2 |
-| Reading above | 0.00, 0.72, -0.52 | 1.9 | 10 |
-| Reading below | 0.05, 0.60, -0.57 | 2.0 | 1 |
-| Reading from the left | 0.02, 0.60, -0.63 | 1.9 | 7 |
-| Reading from the right | 0.05, 0.65, -0.41 | 2.0 | 0 |
+| Unlock | -0.50, 0.63, -0.61 | 4.1 | 0.3 |
+| Reading above | -0.51, 0.82, -0.61 | 2.0 | 0.6 |
+| Reading below | -0.48, 0.43, -0.61 | 2.1 | 0.2 |
+| Reading from the left | -0.50, 0.63, -0.81 | 2.0 | 0.5 |
+| Reading from the right | -0.49, 0.63, -0.41 | 2.1 | 0.2 |
 
 [Download the UR5 video (MP4)](videos/ur5.mp4?raw=true)
 
@@ -45,15 +45,13 @@ The tables below show where the phone stops, how long it takes to get there, and
 
 ![The Kinova Gen3 moving the phone through the five positions in front of the person](images/kinova.gif)
 
-The phone stays about 50 cm from the person's eyes, with the screen facing them. From unlock, it moves about 20 cm up, down, and to each side.
-
 | Position | Phone position x, y, z (m) | Time (s) | Distance from target (cm) |
 | --- | --- | --- | --- |
-| Unlock | -0.30, 0.63, -0.47 | 4.2 | 0 |
-| Reading above | -0.30, 0.82, -0.48 | 2.0 | 2 |
-| Reading below | -0.28, 0.43, -0.47 | 2.1 | 0 |
-| Reading from the left | -0.29, 0.61, -0.68 | 2.1 | 3 |
-| Reading from the right | -0.30, 0.63, -0.26 | 2.1 | 0 |
+| Unlock | -0.30, 0.63, -0.47 | 4.2 | 0.3 |
+| Reading above | -0.30, 0.82, -0.48 | 2.0 | 1.6 |
+| Reading below | -0.28, 0.43, -0.47 | 2.1 | 0.4 |
+| Reading from the left | -0.29, 0.61, -0.68 | 2.1 | 2.7 |
+| Reading from the right | -0.30, 0.63, -0.26 | 2.1 | 0.3 |
 
 [Download the Kinova video (MP4)](videos/kinova.mp4?raw=true)
 
@@ -63,20 +61,20 @@ The phone stays about 50 cm from the person's eyes, with the screen facing them.
 
 | Position | Phone position x, y, z (m) | Time (s) | Distance from target (cm) |
 | --- | --- | --- | --- |
-| Unlock | -0.24, 0.67, -0.50 | 2.1 | 22 |
-| Reading above | -0.23, 0.69, -0.45 | 1.8 | 29 |
-| Reading below | -0.16, 0.63, -0.55 | 2.0 | 14 |
-| Reading from the left | 0.40, 0.60, -0.27 | 2.1 | 25 |
-| Reading from the right | 0.17, 0.61, -0.52 | 2.0 | 104 |
+| Unlock | 0.09, 0.57, -0.46 | 5.1 | 0.0 |
+| Reading above | 0.09, 0.78, -0.46 | 2.0 | 0.0 |
+| Reading below | 0.10, 0.37, -0.46 | 2.1 | 0.0 |
+| Reading from the left | 0.10, 0.57, -0.67 | 2.0 | 0.0 |
+| Reading from the right | 0.10, 0.57, -0.26 | 2.1 | 0.0 |
 
 [Download the Franka video (MP4)](videos/franka.mp4?raw=true)
 
 ### How to read the numbers
 
 - **Phone position** is in metres. From the person's point of view, x points forward, y points up, and z points to their left. The scripts measure every target from a reference point at (0.195, 0.656, -0.463).
-- **Time** runs from the start of the move until the phone stays within 1 cm of where it stops. The scripts give each move 2 seconds. The Kinova's unlock takes longer because the arm first spends 2 seconds getting into position.
-- **Distance from target** is measured from the arm's gripper to the position the script asks for. Four of the 15 targets are farther away than the arm can reach: all of the Franka's except below. The arm then stops as close as it can.
-- **A slow computer can change the results.** In one run with a very low frame rate, the Franka reached its below target instead of stopping 14 cm short.
+- **Time** runs from the start of the move until the phone stays within 1 cm of where it stops. The scripts give each move 2 seconds. Unlock takes longer because the arm first spends 2 to 3 seconds getting into position.
+- **Distance from target** is measured from the arm's gripper to the position the script asks for. All three arms reach all five positions.
+- **A slow computer** gives the same results, but the movements take longer than the times in the tables.
 - All numbers and videos come from the simulator, not from a real robot. The arm's mount is not shown.
 
 ## Quick start
@@ -114,7 +112,7 @@ You need Linux with a desktop display, [Conda](https://docs.conda.io/projects/co
    python Mobile_Phone_Holder_UR5.py --player
    ```
 
-A window opens and the arm moves through the five positions in about 20 seconds, holding for 2 seconds at each one. The terminal prints the phone's position and time at every stop. The window then stays open. Press `Ctrl+C` in the terminal to quit.
+A window opens and the arm moves through the five positions in about 25 seconds, holding for 2 seconds at each one. The terminal prints the phone's position and time at every stop. The window then stays open. Press `Ctrl+C` in the terminal to quit.
 
 You can ignore the red `DllNotFoundException` in the window. It comes from an RCareWorld feature that MobileSim does not use.
 
@@ -131,21 +129,21 @@ You can ignore the red `DllNotFoundException` in the window. It comes from an RC
 ## Customizing
 
 - **Positions:** change the offsets added to `default_position`. They are in metres.
-- **Phone angle:** change `rotation` in the `IKTargetDoRotate` calls. It is in degrees. The UR5 script does not set an angle.
+- **Phone angle:** change `rotation` in the `IKTargetDoRotate` calls. It is in degrees and turns the last link of the arm. The gripper is mounted on that link at 90 degrees on the UR5 and at 45 degrees on the Franka.
 - **Speed:** change `duration`, the length of each move in seconds.
-- **Kinova start:** the script first moves the arm to (-0.185, -0.003, -0.205), where it can reach all five positions, and bends its elbow away from the person. Keep these steps if you only want to change the positions. The starting pose is for the simulator only: it bends the wrist (joint 6) to about 127 degrees, and a real Gen3 [stops at about 120](https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro).
+- **Start:** each script first puts the arm where it can reach all five positions, and then sets which way its elbow bends. Keep these steps if you only want to change the positions. The Kinova's starting pose is for the simulator only: it bends the wrist (joint 6) to about 127 degrees, and a real Gen3 [stops at about 120](https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro).
 
 ## Using your own Unity scene
 
 Without `--player`, a script connects to a scene that is open in the Unity Editor. This needs a Unity project with the RCareWorld assets, which is not included here. The scene must contain a reference object with ID `1`, which all positions are measured from, and a robot with these IDs:
 
-| Robot | Robot ID | Gripper ID |
-| --- | --- | --- |
-| UR5 | `184297` | `1842970` |
-| Kinova Gen3 | `221584` | `2215840` |
-| Franka Panda | `639787` | `6397870` |
+| Robot | Robot ID | Gripper ID | New arm position x, y, z (m) |
+| --- | --- | --- | --- |
+| UR5 | `184297` | `1842970` | 0.0, 0.163, -0.45 |
+| Kinova Gen3 | `221584` | `2215840` | -0.185, -0.003, -0.205 |
+| Franka Panda | `639787` | `6397870` | 0.45, 0.0, -0.05, turned by 180 degrees |
 
-The Kinova script also moves the arm, with everything attached to it, to (-0.185, -0.003, -0.205).
+Each script also moves the arm, with everything attached to it, to the new position in the table. These positions fit a reference object at (0.195, 0.656, -0.463).
 
 1. Open the scene in the Unity Editor.
 2. Run the script without any options, for example `python Mobile_Phone_Holder_UR5.py`.
@@ -244,10 +242,11 @@ To change how long the phone stays at each position, edit the `WaitTime` numbers
 
 ## MuJoCo recordings
 
-These recordings show the five positions of the RCareWorld version in [MuJoCo](https://mujoco.org/), another robot simulator. Only the recordings are here, not the code.
+These recordings show the five positions in [MuJoCo](https://mujoco.org/), another robot simulator. Only the recordings are here, not the code.
 
 - **Distance:** the wheelchair is placed so that the phone is 40 cm from the person's eyes at the first position.
-- **Reach:** the UR5e and the Kinova reach all five of their targets to within 1 cm. The Franka reaches only the one for reading below. Its other four are too far away, as they are [in RCareWorld](#how-to-read-the-numbers), so there it stops as close as it can.
+- **Targets:** the Kinova's are the same as in the RCareWorld version. The UR5e and Franka recordings still show that version's earlier targets, from before the two arms were placed in front of the person.
+- **Reach:** the UR5e and the Kinova reach all five of their targets to within 1 cm. The Franka reaches only the one for reading below. Its other four are too far away, so there it stops as close as it can.
 - **Arms:** the first arm is a UR5e, the newer version of the UR5. The pole under each arm only stands in for a mount.
 - **3D models:** the robots are from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie). The person is [091_Aya](https://3d3d3d.gumroad.com/l/free_091) by Atelier Brown.
 

@@ -24,8 +24,9 @@ HERE = Path(__file__).resolve().parent
 SIMULATOR = Path(pyrcareworld.__file__).parents[2] / "template" / "Dressing"
 
 # IDs and positions match the Unity scenes. "reach" is the distance in metres
-# from the gripper's base to the point between its fingertips. "view" is where
-# the camera of the --player window stands.
+# from the gripper's base to the point between its fingertips. "turn" is 180 if
+# the phone is mounted the other way up. "view" is where the camera of the
+# --player window stands and the point it looks at.
 ROBOTS = {
     "ur5": {
         "model": "ur5_robotiq85",
@@ -33,7 +34,8 @@ ROBOTS = {
         "position": [-0.096, 0.163, 0.0],
         "reach": 0.15,
         "screen": "portrait",
-        "view": [0.3, 0.85, -2.25],
+        "turn": 0,
+        "view": [[0.6, 0.9, -1.9], [-0.45, 0.2, -0.4]],
     },
     "kinova": {
         "model": "kinova_gen3_robotiq85",
@@ -41,15 +43,17 @@ ROBOTS = {
         "position": [-0.185, -0.003, 0.145],
         "reach": 0.15,
         "screen": "landscape",
-        "view": [0.9, 0.95, -1.6],
+        "turn": 0,
+        "view": [[0.9, 0.95, -1.6], [-0.8, 0.15, -0.4]],
     },
     "franka": {
         "model": "franka_panda",
         "id": 639787,
         "position": [0.051, 0.0, 0.217],
         "reach": 0.105,
-        "screen": "landscape",
-        "view": [0.3, 0.85, -2.25],
+        "screen": "portrait",
+        "turn": 180,
+        "view": [[0.9, 0.9, -1.9], [0.0, 0.25, -0.35]],
     },
 }
 
@@ -197,8 +201,11 @@ def _add_robot(env, robot):
         (screen, robot["reach"] + 0.0165, [0.069, 1, 0.144]),
     ):
         part.SetParent(robot["id"] * 10)
-        part.SetTransform([0, distance, 0], [0, 0, 0], size, is_world=False)
+        part.SetTransform(
+            [0, distance, 0], [0, robot["turn"], 0], size, is_world=False
+        )
 
-    env.SetViewTransform(position=robot["view"])
-    env.ViewLookAt([-0.8, 0.15, -0.4])
+    camera, focus = robot["view"]
+    env.SetViewTransform(position=camera)
+    env.ViewLookAt(focus)
     env.step(20)

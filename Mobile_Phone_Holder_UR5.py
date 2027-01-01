@@ -13,6 +13,8 @@ def _main():
 
     # Initialize UR5 Robot
     robot = env.GetAttr(184297)
+    # Move the arm in front of the person so it can reach all 5 positions
+    robot.SetTransform(position=[0.0, 0.163, -0.45])
     env.step()
 
     # Initialize UR5 Robot Gripper
@@ -29,22 +31,33 @@ def _main():
     5. Right Angled Position: Reading from the right
     """
 
-    # Unlock Position
     default_position = env.GetAttr(1).data["position"]
+
+    # Lift the phone first, so that the arm's elbow always bends the same way
     robot.IKTargetDoMove(
         position=[
-            default_position[0],
-            default_position[1] + 0.40,
-            default_position[2] - 0.10,
+            default_position[0] - 0.55,
+            default_position[1],
+            default_position[2] + 0.55,
         ],
+        duration=2,
+        speed_based=False,
+    )
+    robot.WaitDo()
+
+    # Unlock Position
+    # Every rotation turns the arm's last link. The gripper is mounted on it at
+    # 90 degrees.
+    robot.IKTargetDoRotate(
+        rotation=[-10, -90, 180],
         duration=2,
         speed_based=False,
     )
     robot.IKTargetDoMove(
         position=[
-            default_position[0],
-            default_position[1],
-            default_position[2] - 0.10,
+            default_position[0] - 0.55,
+            default_position[1] - 0.05,
+            default_position[2] - 0.15,
         ],
         duration=2,
         speed_based=False,
@@ -53,12 +66,16 @@ def _main():
     env.report("Unlock")
 
     # Reading Above position
-    default_position = env.GetAttr(1).data["position"]
+    robot.IKTargetDoRotate(
+        rotation=[10, -90, 180],
+        duration=2,
+        speed_based=False,
+    )
     robot.IKTargetDoMove(
         position=[
-            default_position[0],
-            default_position[1] + 0.15,
-            default_position[2] - 0.10,
+            default_position[0] - 0.55,
+            default_position[1] + 0.20,
+            default_position[2] - 0.15,
         ],
         duration=2,
         speed_based=False,
@@ -67,12 +84,16 @@ def _main():
     env.report("Reading above")
 
     # Reading Below position
-    default_position = env.GetAttr(1).data["position"]
+    robot.IKTargetDoRotate(
+        rotation=[-30, -90, 180],
+        duration=2,
+        speed_based=False,
+    )
     robot.IKTargetDoMove(
         position=[
-            default_position[0],
-            default_position[1] - 0.05,
-            default_position[2] - 0.10,
+            default_position[0] - 0.55,
+            default_position[1] - 0.30,
+            default_position[2] - 0.15,
         ],
         duration=2,
         speed_based=False,
@@ -81,12 +102,16 @@ def _main():
     env.report("Reading below")
 
     # Reading from the left
-    default_position = env.GetAttr(1).data["position"]
+    robot.IKTargetDoRotate(
+        rotation=[-10, -70, 180],
+        duration=2,
+        speed_based=False,
+    )
     robot.IKTargetDoMove(
         position=[
-            default_position[0],
-            default_position[1],
-            default_position[2] - 0.20,
+            default_position[0] - 0.55,
+            default_position[1] - 0.05,
+            default_position[2] - 0.40,
         ],
         duration=2,
         speed_based=False,
@@ -95,12 +120,16 @@ def _main():
     env.report("Reading from the left")
 
     # Reading from the right
-    default_position = env.GetAttr(1).data["position"]
+    robot.IKTargetDoRotate(
+        rotation=[-10, -110, 180],
+        duration=2,
+        speed_based=False,
+    )
     robot.IKTargetDoMove(
         position=[
-            default_position[0],
-            default_position[1] + 0.00,
-            default_position[2] + 0.05,
+            default_position[0] - 0.55,
+            default_position[1] - 0.05,
+            default_position[2] + 0.10,
         ],
         duration=2,
         speed_based=False,
