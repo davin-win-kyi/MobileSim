@@ -1,0 +1,53 @@
+#usda 1.0
+(
+    defaultPrim = "ur5_phone_holder"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+# A UR5 with a Robotiq 2F-85 gripper that holds a phone.
+# The arm and the gripper are loaded from NVIDIA's Isaac Sim asset server.
+def Xform "ur5_phone_holder"
+{
+    def Xform "ur5" (
+        prepend references = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/UniversalRobots/ur5/ur5.usd@
+    )
+    {
+        over "wrist_3_link"
+        {
+            def PhysicsFixedJoint "gripper_joint"
+            {
+                rel physics:body0 = </ur5_phone_holder/ur5/wrist_3_link>
+                rel physics:body1 = </ur5_phone_holder/Robotiq_2F_85_edit/Robotiq_2F_85/base_link>
+                point3f physics:localPos0 = (0, 0, 0)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (0.5, 0.5, -0.5, 0.5)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def Xform "phone" (
+                prepend references = @phone.usda@
+            )
+            {
+                double3 xformOp:translate = (0, 0, 0.107)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    def Xform "Robotiq_2F_85_edit" (
+        prepend references = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Robotiq/2F-85/Robotiq_2F_85_edit.usd@
+    )
+    {
+        quatd xformOp:orient = (0.5, -0.5, 0.5, 0.5)
+        double3 xformOp:translate = (0.81725, 0.19145, -0.005491)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        # The arm and the gripper are simulated as one robot, whose root is the arm.
+        over "Robotiq_2F_85" (
+            delete apiSchemas = ["PhysicsArticulationRootAPI"]
+        )
+        {
+        }
+    }
+}

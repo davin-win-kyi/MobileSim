@@ -1,0 +1,53 @@
+#usda 1.0
+(
+    defaultPrim = "kinova_phone_holder"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+# A Kinova Gen3 with a Robotiq 2F-85 gripper that holds a phone.
+# The arm and the gripper are loaded from NVIDIA's Isaac Sim asset server.
+def Xform "kinova_phone_holder"
+{
+    def Xform "gen3n7_instanceable" (
+        prepend references = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Kinova/Gen3/gen3n7_instanceable.usd@
+    )
+    {
+        over "end_effector_link"
+        {
+            def PhysicsFixedJoint "gripper_joint"
+            {
+                rel physics:body0 = </kinova_phone_holder/gen3n7_instanceable/end_effector_link>
+                rel physics:body1 = </kinova_phone_holder/Robotiq_2F_85_edit/Robotiq_2F_85/base_link>
+                point3f physics:localPos0 = (0, 0, 0)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (0, 0.70710677, 0, 0.70710677)
+            }
+
+            def Xform "phone" (
+                prepend references = @phone.usda@
+            )
+            {
+                quatd xformOp:orient = (0.70710678, 0, 0, 0.70710678)
+                double3 xformOp:translate = (0.011, 0, 0.13)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+        }
+    }
+
+    def Xform "Robotiq_2F_85_edit" (
+        prepend references = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/Robotiq/2F-85/Robotiq_2F_85_edit.usd@
+    )
+    {
+        double3 xformOp:translate = (0, -0.02486, 1.187385)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        # The arm and the gripper are simulated as one robot, whose root is the arm.
+        over "Robotiq_2F_85" (
+            delete apiSchemas = ["PhysicsArticulationRootAPI"]
+        )
+        {
+        }
+    }
+}

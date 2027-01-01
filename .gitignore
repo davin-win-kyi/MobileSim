@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .vscode/
+
+# The license of the person model does not allow sharing it
+isaac_lab/assets/wheelchair_person.*

@@ -1,0 +1,76 @@
+#usda 1.0
+(
+    defaultPrim = "phone"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+# A plain phone, 72 x 148 x 8 mm. The screen faces +Z and its top edge is at +Y.
+def Xform "phone"
+{
+    def Cube "body" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </phone/case>
+        double size = 1
+        double3 xformOp:scale = (0.0715, 0.1475, 0.008)
+        uniform token[] xformOpOrder = ["xformOp:scale"]
+    }
+
+    def Mesh "screen" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </phone/display>
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)]
+        point3f[] points = [(-0.0335, -0.07, 0.0045), (0.0335, -0.07, 0.0045), (0.0335, 0.07, 0.0045), (-0.0335, 0.07, 0.0045)]
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Material "case"
+    {
+        token outputs:surface.connect = </phone/case/shader.outputs:surface>
+
+        def Shader "shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.01, 0.01, 0.012)
+            float inputs:roughness = 0.5
+            token outputs:surface
+        }
+    }
+
+    def Material "display"
+    {
+        token outputs:surface.connect = </phone/display/shader.outputs:surface>
+
+        def Shader "shader"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </phone/display/image.outputs:rgb>
+            float inputs:roughness = 0.5
+            token outputs:surface
+        }
+
+        def Shader "image"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @../../images/screen_portrait.png@
+            float2 inputs:st.connect = </phone/display/coordinates.outputs:result>
+            float3 outputs:rgb
+        }
+
+        def Shader "coordinates"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+    }
+}

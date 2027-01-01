@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "franka_phone_holder"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+# A Franka Panda that holds a phone.
+# The arm is loaded from NVIDIA's Isaac Sim asset server.
+def Xform "franka_phone_holder"
+{
+    def Xform "factory_franka_instanceable" (
+        prepend references = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Robots/FactoryFranka/factory_franka_instanceable.usd@
+    )
+    {
+        over "panda_fingertip_centered"
+        {
+            # the phone's mass
+            float physics:mass = 0.2
+            float3 physics:diagonalInertia = (0.0001, 0.0004, 0.0005)
+
+            def Xform "phone" (
+                prepend references = @phone.usda@
+            )
+            {
+                quatd xformOp:orient = (0.70710678, 0, 0, -0.70710678)
+                double3 xformOp:translate = (0.018, 0, -0.007)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+        }
+    }
+}
