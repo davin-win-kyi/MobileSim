@@ -7,11 +7,11 @@ There is one script each for the UR5, Kinova Gen3, and Franka Panda arms, in two
 - **RCareWorld version:** built on [RCareWorld](https://github.com/empriselab/RCareWorld). The sections from [Positions](#positions) to [Using your own Unity scene](#using-your-own-unity-scene) are about this version.
 - **Isaac Lab version:** built on NVIDIA's [Isaac Lab](https://github.com/isaac-sim/IsaacLab) and Isaac Sim. Its videos and instructions are under [Isaac Lab version](#isaac-lab-version).
 
+There are also [recordings from MuJoCo](#mujoco-recordings), another robot simulator.
+
 ![A woman in a power wheelchair with a robot arm holding a phone in front of her, shown for three arms in five positions each](images/positions.jpg)
 
 The person in the scene is one of RCareWorld's avatars, a woman with a C4-C5 spinal cord injury.
-
-There are also [recordings of the same five positions in MuJoCo](mujoco), another robot simulator.
 
 ## Positions
 
@@ -241,6 +241,33 @@ To change how long the phone stays at each position, edit the `WaitTime` numbers
 | `isaac_lab/teleop.py` | Keyboard control for finding new positions |
 | `isaac_lab/phone_holder/` | The Isaac Lab tasks: scene, robots, and control settings |
 | `isaac_lab/assets/` | The phone, and a file for each arm that puts the phone in its gripper |
+
+## MuJoCo recordings
+
+These recordings show the five positions of the RCareWorld version in [MuJoCo](https://mujoco.org/), another robot simulator. Only the recordings are here, not the code.
+
+- **Distance:** the wheelchair is placed so that the phone is 40 cm from the person's eyes at the first position.
+- **Reach:** the UR5e and the Kinova reach all five of their targets to within 1 cm. The Franka reaches only the one for reading below. Its other four are too far away, as they are [in RCareWorld](#how-to-read-the-numbers), so there it stops as close as it can.
+- **Arms:** the first arm is a UR5e, the newer version of the UR5. The pole under each arm only stands in for a mount.
+- **3D models:** the robots are from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie). The person is [091_Aya](https://3d3d3d.gumroad.com/l/free_091) by Atelier Brown.
+
+### UR5e in MuJoCo
+
+![The UR5e in MuJoCo moving the phone through the five positions in front of the person](images/mujoco_ur5.gif)
+
+[Download the UR5e video (MP4)](videos/mujoco_ur5.mp4?raw=true)
+
+### Kinova Gen3 in MuJoCo
+
+![The Kinova Gen3 in MuJoCo moving the phone through the five positions in front of the person](images/mujoco_kinova.gif)
+
+[Download the Kinova video (MP4)](videos/mujoco_kinova.mp4?raw=true)
+
+### Franka Panda in MuJoCo
+
+![The Franka Panda in MuJoCo moving the phone through the five positions in front of the person](images/mujoco_franka.gif)
+
+[Download the Franka video (MP4)](videos/mujoco_franka.mp4?raw=true)
 
 ## License
 
