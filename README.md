@@ -242,12 +242,11 @@ To change how long the phone stays at each position, edit the `WaitTime` numbers
 
 ## MuJoCo recordings
 
-These recordings show the five positions in [MuJoCo](https://mujoco.org/), another robot simulator. Only the recordings are here, not the code.
+These recordings show the five positions of the RCareWorld version in [MuJoCo](https://mujoco.org/), another robot simulator. Only the recordings are here, not the code.
 
 - **Distance:** the wheelchair is placed so that the phone is 40 cm from the person's eyes at the first position.
-- **Targets:** the Kinova's are the same as in the RCareWorld version. The UR5e and Franka recordings still show that version's earlier targets, from before the two arms were placed in front of the person.
-- **Reach:** the UR5e and the Kinova reach all five of their targets to within 1 cm. The Franka reaches only the one for reading below. Its other four are too far away, so there it stops as close as it can.
-- **Arms:** the first arm is a UR5e, the newer version of the UR5. The pole under each arm only stands in for a mount.
+- **Reach:** all three arms reach all five positions to within 1 cm.
+- **Arms:** the first arm is a UR5e, the newer version of the UR5. As above, the arm's mount is not shown.
 - **3D models:** the robots are from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie). The person is [091_Aya](https://3d3d3d.gumroad.com/l/free_091) by Atelier Brown.
 
 ### UR5e in MuJoCo
