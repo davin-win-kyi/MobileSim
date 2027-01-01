@@ -43,13 +43,15 @@ The tables below show where the phone stops, how long it takes to get there, and
 
 ![The Kinova Gen3 moving the phone through the five positions in front of the person](images/kinova.gif)
 
+The phone stays about 50 cm from the person's eyes, with the screen facing them. From unlock, it moves about 20 cm up, down, and to each side.
+
 | Position | Phone position x, y, z (m) | Time (s) | Distance from target (cm) |
 | --- | --- | --- | --- |
-| Unlock | -0.65, 0.58, -0.55 | 2.9 | 15 |
-| Reading above | -0.59, 0.65, -0.52 | 2.6 | 28 |
-| Reading below | -0.61, 0.31, -0.65 | 2.1 | 17 |
-| Reading from the left | -0.58, 0.49, -0.63 | 2.3 to 3.0 | 24 |
-| Reading from the right | -0.69, 0.74, -0.38 | 3.0 | 2 |
+| Unlock | -0.30, 0.63, -0.47 | 4.2 | 0 |
+| Reading above | -0.30, 0.82, -0.48 | 2.0 | 2 |
+| Reading below | -0.28, 0.43, -0.47 | 2.1 | 0 |
+| Reading from the left | -0.29, 0.61, -0.68 | 2.1 | 3 |
+| Reading from the right | -0.30, 0.63, -0.26 | 2.1 | 0 |
 
 [Download the Kinova video (MP4)](videos/kinova.mp4?raw=true)
 
@@ -70,9 +72,8 @@ The tables below show where the phone stops, how long it takes to get there, and
 ### How to read the numbers
 
 - **Phone position** is in metres. From the person's point of view, x points forward, y points up, and z points to their left. The scripts measure every target from a reference point at (0.195, 0.656, -0.463).
-- **Time** runs from the start of the move until the phone stays within 1 cm of where it stops. The scripts give each move 2 seconds.
-- **Distance from target** is measured from the arm's gripper to the position the script asks for. Seven of the 15 targets are farther away than the arm can reach: the Kinova's unlock, above, and left, and all of the Franka's except below. The arm then stops as close as it can.
-- **The Kinova sways** at the three stops it cannot reach: by up to 12 cm at unlock, 6 cm at above, and 2 cm at left. The table gives its average position there. At its first four stops the phone's screen also ends up turned away from the person.
+- **Time** runs from the start of the move until the phone stays within 1 cm of where it stops. The scripts give each move 2 seconds. The Kinova's unlock takes longer because the arm first spends 2 seconds getting into position.
+- **Distance from target** is measured from the arm's gripper to the position the script asks for. Four of the 15 targets are farther away than the arm can reach: all of the Franka's except below. The arm then stops as close as it can.
 - **A slow computer can change the results.** In one run with a very low frame rate, the Franka reached its below target instead of stopping 14 cm short.
 - All numbers and videos come from the simulator, not from a real robot. The arm's mount is not shown.
 
@@ -130,6 +131,7 @@ You can ignore the red `DllNotFoundException` in the window. It comes from an RC
 - **Positions:** change the offsets added to `default_position`. They are in metres.
 - **Phone angle:** change `rotation` in the `IKTargetDoRotate` calls. It is in degrees. The UR5 script does not set an angle.
 - **Speed:** change `duration`, the length of each move in seconds.
+- **Kinova start:** the script first moves the arm to (-0.185, -0.003, -0.205), where it can reach all five positions, and bends its elbow away from the person. Keep these steps if you only want to change the positions. The starting pose is for the simulator only: it bends the wrist (joint 6) to about 127 degrees, and a real Gen3 [stops at about 120](https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro).
 
 ## Using your own Unity scene
 
@@ -140,6 +142,8 @@ Without `--player`, a script connects to a scene that is open in the Unity Edito
 | UR5 | `184297` | `1842970` |
 | Kinova Gen3 | `221584` | `2215840` |
 | Franka Panda | `639787` | `6397870` |
+
+The Kinova script also moves the arm, with everything attached to it, to (-0.185, -0.003, -0.205).
 
 1. Open the scene in the Unity Editor.
 2. Run the script without any options, for example `python Mobile_Phone_Holder_UR5.py`.

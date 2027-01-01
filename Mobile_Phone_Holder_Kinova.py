@@ -14,6 +14,8 @@ def _main():
 
     # Initialize Kinova Robot
     robot = env.GetAttr(221584)
+    # Slide the arm 35 cm along its table so it can reach all 5 positions
+    robot.SetTransform(position=[-0.185, -0.003, -0.205])
     env.step()
 
     # Initialize Kinova Robot Gripper
@@ -30,27 +32,52 @@ def _main():
     5. Right Angled Position: Reading from the right
     """
 
-    # Unlock Position
     default_position = env.GetAttr(1).data["position"]
+
+    # Starting pose, set at once (duration 0). With the gripper folded back this
+    # far, the elbow can only bend away from the person. From straight up, it
+    # could fold toward them instead.
+    # Simulator only: the wrist (joint 6) bends to 127 degrees here, but a real
+    # Gen3 stops at about 120.
+    robot.IKTargetDoRotate(rotation=[-120, 0, 0], duration=0)
+    robot.IKTargetDoMove(
+        position=[
+            default_position[0] - 0.35,
+            default_position[1] + 0.15,
+            default_position[2] + 0.45,
+        ],
+        duration=0,
+    )
+    env.step(2)
+
+    # Point the gripper up first, so that the wrist does not have to flip over
     robot.IKTargetDoRotate(
-        rotation=[0, 0, 90],
+        rotation=[40, 0, 0],
         duration=2,
         speed_based=False,
     )
     robot.IKTargetDoMove(
         position=[
-            default_position[0] - 0.75,
-            default_position[1] + 0.40,
-            default_position[2] - 0.10,
+            default_position[0] - 0.15,
+            default_position[1] + 0.05,
+            default_position[2] + 0.30,
         ],
         duration=2,
         speed_based=False,
     )
+    robot.WaitDo()
+
+    # Unlock Position
+    robot.IKTargetDoRotate(
+        rotation=[0, 0, 80],
+        duration=2,
+        speed_based=False,
+    )
     robot.IKTargetDoMove(
         position=[
-            default_position[0] - 0.75,
-            default_position[1] + 0.10,
-            default_position[2] - 0.10,
+            default_position[0] - 0.35,
+            default_position[1] - 0.05,
+            default_position[2] + 0.00,
         ],
         duration=2,
         speed_based=False,
@@ -59,17 +86,17 @@ def _main():
     env.report("Unlock")
 
     # Reading Above position
-    robot.IKTargetDoMove(
-        position=[
-            default_position[0] - 0.75,
-            default_position[1] + 0.30,
-            default_position[2] - 0.10,
-        ],
+    robot.IKTargetDoRotate(
+        rotation=[0, 0, 100],
         duration=2,
         speed_based=False,
     )
-    robot.IKTargetDoRotate(
-        rotation=[0, 0, 105],
+    robot.IKTargetDoMove(
+        position=[
+            default_position[0] - 0.35,
+            default_position[1] + 0.20,
+            default_position[2] + 0.00,
+        ],
         duration=2,
         speed_based=False,
     )
@@ -77,17 +104,17 @@ def _main():
     env.report("Reading above")
 
     # Reading Below position
-    robot.IKTargetDoMove(
-        position=[
-            default_position[0] - 0.75,
-            default_position[1] - 0.10,
-            default_position[2] - 0.10,
-        ],
+    robot.IKTargetDoRotate(
+        rotation=[0, 0, 60],
         duration=2,
         speed_based=False,
     )
-    robot.IKTargetDoRotate(
-        rotation=[0, 0, 75],
+    robot.IKTargetDoMove(
+        position=[
+            default_position[0] - 0.35,
+            default_position[1] - 0.30,
+            default_position[2] + 0.00,
+        ],
         duration=2,
         speed_based=False,
     )
@@ -96,15 +123,15 @@ def _main():
 
     # Reading from the left
     robot.IKTargetDoRotate(
-        rotation=[0, 0, 90],
+        rotation=[0, 20, 80],
         duration=2,
         speed_based=False,
     )
     robot.IKTargetDoMove(
         position=[
-            default_position[0] - 0.75,
-            default_position[1] + 0.10,
-            default_position[2] - 0.20,
+            default_position[0] - 0.35,
+            default_position[1] - 0.05,
+            default_position[2] - 0.25,
         ],
         duration=2,
         speed_based=False,
@@ -114,15 +141,15 @@ def _main():
 
     # Reading from the right
     robot.IKTargetDoRotate(
-        rotation=[0, -20, 90],
+        rotation=[0, -20, 80],
         duration=2,
         speed_based=False,
     )
     robot.IKTargetDoMove(
         position=[
-            default_position[0] - 0.75,
-            default_position[1] + 0.10,
-            default_position[2] + 0.15,
+            default_position[0] - 0.35,
+            default_position[1] - 0.05,
+            default_position[2] + 0.25,
         ],
         duration=2,
         speed_based=False,
