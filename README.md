@@ -8,6 +8,8 @@ There is one script each for the UR5, Kinova Gen3, and Franka Panda arms. The si
 
 The person in the scene is one of RCareWorld's avatars, a woman with a C4-C5 spinal cord injury.
 
+There are also [recordings of the same five positions in MuJoCo](mujoco), another robot simulator.
+
 ## Positions
 
 Each script moves the phone through the same five positions in order:
