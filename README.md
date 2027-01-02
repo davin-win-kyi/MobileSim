@@ -246,6 +246,7 @@ These recordings show the five positions of the RCareWorld version in [MuJoCo](h
 
 - **Distance:** the wheelchair is placed so that the phone is 40 cm from the person's eyes at the first position.
 - **Reach:** all three arms reach all five positions to within 1 cm.
+- **Phone:** all three arms hold it vertically. In the RCareWorld version, the Kinova holds it horizontally.
 - **Arms:** the first arm is a UR5e, the newer version of the UR5. As above, the arm's mount is not shown.
 - **3D models:** the robots are from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie). The person is [091_Aya](https://3d3d3d.gumroad.com/l/free_091) by Atelier Brown.
 
