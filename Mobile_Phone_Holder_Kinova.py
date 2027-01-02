@@ -34,12 +34,12 @@ def _main():
 
     default_position = env.GetAttr(1).data["position"]
 
-    # Starting pose, set at once (duration 0). With the gripper folded back this
-    # far, the elbow can only bend away from the person. From straight up, it
-    # could fold toward them instead.
-    # Simulator only: the wrist (joint 6) bends to 127 degrees here, but a real
+    # Starting pose, set at once (duration 0). With the gripper folded back as far
+    # as it goes, the elbow always bends the same way: away from the person. From
+    # straight up, it could fold toward them instead.
+    # Simulator only: the wrist (joint 6) bends to 128 degrees here, but a real
     # Gen3 stops at about 120.
-    robot.IKTargetDoRotate(rotation=[-120, 0, 0], duration=0)
+    robot.IKTargetDoRotate(rotation=[0, 90, -125], duration=0)
     robot.IKTargetDoMove(
         position=[
             default_position[0] - 0.35,
@@ -52,7 +52,7 @@ def _main():
 
     # Point the gripper up first, so that the wrist does not have to flip over
     robot.IKTargetDoRotate(
-        rotation=[40, 0, 0],
+        rotation=[0, 90, 40],
         duration=2,
         speed_based=False,
     )
@@ -69,7 +69,7 @@ def _main():
 
     # Unlock Position
     robot.IKTargetDoRotate(
-        rotation=[0, 0, 80],
+        rotation=[-80, 90, 0],
         duration=2,
         speed_based=False,
     )
@@ -87,7 +87,7 @@ def _main():
 
     # Reading Above position
     robot.IKTargetDoRotate(
-        rotation=[0, 0, 100],
+        rotation=[-100, 90, 0],
         duration=2,
         speed_based=False,
     )
@@ -105,7 +105,7 @@ def _main():
 
     # Reading Below position
     robot.IKTargetDoRotate(
-        rotation=[0, 0, 60],
+        rotation=[-60, 90, 0],
         duration=2,
         speed_based=False,
     )
@@ -123,7 +123,7 @@ def _main():
 
     # Reading from the left
     robot.IKTargetDoRotate(
-        rotation=[0, 20, 80],
+        rotation=[-80, 110, 0],
         duration=2,
         speed_based=False,
     )
@@ -141,7 +141,7 @@ def _main():
 
     # Reading from the right
     robot.IKTargetDoRotate(
-        rotation=[0, -20, 80],
+        rotation=[-80, 70, 0],
         duration=2,
         speed_based=False,
     )

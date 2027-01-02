@@ -33,7 +33,6 @@ ROBOTS = {
         "id": 184297,
         "position": [-0.096, 0.163, 0.0],
         "reach": 0.15,
-        "screen": "portrait",
         "turn": 0,
         "view": [[0.6, 0.9, -1.9], [-0.45, 0.2, -0.4]],
     },
@@ -42,7 +41,6 @@ ROBOTS = {
         "id": 221584,
         "position": [-0.185, -0.003, 0.145],
         "reach": 0.15,
-        "screen": "landscape",
         "turn": 0,
         "view": [[0.9, 0.95, -1.6], [-0.8, 0.15, -0.4]],
     },
@@ -51,7 +49,6 @@ ROBOTS = {
         "id": 639787,
         "position": [0.051, 0.0, 0.217],
         "reach": 0.105,
-        "screen": "portrait",
         "turn": 180,
         "view": [[0.9, 0.9, -1.9], [0.0, 0.25, -0.35]],
     },
@@ -93,7 +90,7 @@ class PhoneHolderEnv(RCareWorld):
         super().__init__(assets=[], executable_file=executable_file)
 
     def report(self, name):
-        """Hold for two seconds, then print where the phone is and when."""
+        """Hold for two seconds, then print where the arm is and when."""
         self.step(100)
         times, gripper, phone = (np.array(column) for column in zip(*self.path))
         last = times > times[-1] - 1
@@ -107,12 +104,15 @@ class PhoneHolderEnv(RCareWorld):
             "seconds": times[away > max(sway, 0.01)].max(initial=0),
             "gap": np.linalg.norm(gripper - self.target, axis=1)[last].mean(),
             "sway": sway,
+            "joints": np.ravel(self.attrs[self.robot["id"]].data["joint_positions"]),
         }
         print(
             "{name}: phone at x {phone[0]:.2f}, y {phone[1]:.2f}, "
             "z {phone[2]:.2f} m after {seconds:.1f} s, "
             "gripper {gap:.2f} m from its target".format(**result)
             + (f", swaying by {sway:.2f} m" if sway > 0.015 else "")
+            + "\n    joint angles in degrees: "
+            + ", ".join(f"{angle:.1f}" for angle in result["joints"])
         )
         self.start, self.path = None, []
         return result
@@ -186,13 +186,15 @@ def _add_robot(env, robot):
         # This Kinova steers its fingertips. Steer the gripper's base instead,
         # like the other arms and the Unity scene.
         arm.SetIKTargetOffset(position=[0, -robot["reach"], 0])
+        # With its standard damping of 9000, it stops up to 3 cm from the target.
+        arm.SetJointDamping([3000] * 7)
     reference = env.InstanceObject("Empty", REFERENCE_ID)
     reference.SetTransform(position=REFERENCE_POSITION)
 
     phone = env.InstanceObject("GameObject_Box", 2, attr.GameObjectAttr)
     phone.SetColor([0.05, 0.05, 0.06, 1])
     screen = env.InstanceObject("GameObject_Quad", 3, attr.GameObjectAttr)
-    screen.SetTexture(str(HERE / "images" / f"screen_{robot['screen']}.png"))
+    screen.SetTexture(str(HERE / "images" / "screen_portrait.png"))
     env.step()
 
     # The phone sits across the fingertips and faces away from the gripper.
