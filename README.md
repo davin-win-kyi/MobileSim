@@ -297,7 +297,7 @@ All three arms reach all five positions in all three simulators. The simulators 
 | Length of one simulation step | 0.02 s | 0.01 s | 0.002 s |
 | Joint limits | Up to 10 degrees wider than the makers' | Up to 10 degrees wider for the Kinova | As the makers' |
 | Joint speed | Not limited | Limited to the makers' | Limited to the makers' or less |
-| Person in the scene | Included | Add your own 3D model | Not included |
+| Person in the scene | Included | Add your own 3D model | Add your own 3D model |
 | Runs on | Linux with a display | Linux with an NVIDIA RTX graphics card | Linux, Windows, or macOS, without a graphics card |
 
 - **Same targets:** RCareWorld and MuJoCo use the same targets and plan 2 seconds for each move. The first RCareWorld move takes 2 to 3 seconds longer, because the arm gets into position first.
@@ -324,16 +324,16 @@ These numbers can help to choose an arm and to set it up. They come from the RCa
 | Arm's base, seen from the person's eyes | 96 cm in front, 53 cm below, 16 cm to their left | 59 cm in front, 70 cm below, 26 cm to their left | 84 cm in front, 65 cm below, 39 cm to their left |
 | The base's x axis points to | the person's left | the person's left | the person's right |
 | Closest the moving arm or phone gets to the person | 35 cm | 36 cm | 28 cm |
-| Least room to a joint limit | 206 degrees | 13 degrees (joint 4) | 19 degrees (joint 4) |
+| Least room to a joint limit | 42 degrees (joint 3) | 13 degrees (joint 4) | 19 degrees (joint 4) |
 | Fastest joint, of what the maker allows | 82 of 180 degrees/s | **108 of 80 degrees/s** | 70 of 125 degrees/s |
 
-Weight, load, reach, and limits are from the makers: [UR5](https://www.universal-robots.com/media/1801303/eng_199901_ur5_tech_spec_web_a4.pdf), Kinova Gen3 ([user guide](https://csis.pace.edu/robotlab/papers/Gen3Manual.pdf), [limits](https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro)), and Franka Panda ([overview](https://www.generationrobots.com/media/panda-franka-emika-datasheet.pdf), [limits](https://frankarobotics.github.io/docs/robot_specifications.html)).
+Weight, load, reach, and limits are from the makers: UR5 ([overview](https://www.universal-robots.com/media/1801303/eng_199901_ur5_tech_spec_web_a4.pdf), [limits](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/rolling/config/ur5/joint_limits.yaml)), Kinova Gen3 ([user guide](https://csis.pace.edu/robotlab/papers/Gen3Manual.pdf), [limits](https://github.com/Kinovarobotics/ros2_kortex/blob/main/kortex_description/arms/gen3/7dof/urdf/gen3_macro.xacro)), and Franka Panda ([overview](https://www.generationrobots.com/media/panda-franka-emika-datasheet.pdf), [limits](https://frankarobotics.github.io/docs/robot_specifications.html)).
 
 ### Which arm to choose
 
 From these numbers, the Kinova Gen3 fits best if the arm should ride on the wheelchair, and the UR5 if it can stand in a fixed place, such as at a desk.
 
-- **UR5:** has the most freedom to move, because no joint comes near its limit or its top speed. It is heavy and needs a firm stand in front of the person.
+- **UR5:** has the most freedom to move: every joint stays at least 42 degrees from its limit and below half of its top speed. It is heavy and needs a firm stand in front of the person.
 - **Kinova Gen3:** weighs less than half as much as the others, and its base stands closest to the person. It needs slower moves than in the simulation: with 2 seconds for each move, joint 4 turns faster than a real one can. With 4 seconds, it stays at 51 of 80 degrees per second.
 - **Franka Panda:** gets the closest to the person, and joint 4 comes close to its limit when reading from the right.
 
@@ -365,6 +365,7 @@ An arm can also stand beside the person, as in the Isaac Lab version. There, its
 | `room_to_joint_limit_deg` | Distance to the nearest joint limit of the real arm. If it is below zero, a real arm cannot do it |
 
 - **Left and right** are named as in each version: as seen when facing the person in RCareWorld and MuJoCo, and the person's own in Isaac Lab.
+- **Isaac Lab rows** are from runs with at least 8 seconds for each position, so that the arms come to rest. In the published scripts, which move on after 3 to 5 seconds, the joint angles differ, most of all in the UR5's last three joints. Only the joint speeds are from the published scripts.
 - **Real limits:** in Isaac Lab, the Kinova bends joint 6 past the limit of a real one at every position except below.
 - **UR5e:** the MuJoCo rows are for this newer arm. It is built differently from the UR5, for example with a shoulder that is 7 cm higher, so the two need different joint angles.
 
